@@ -15,20 +15,18 @@
       "language": "ar"
     },
     {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "طمّني – Tamenny",
+        "blogdescription": "صحتك في كل خطوة",
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    {
       "step": "installTheme",
       "themeData": {
         "resource": "wordpress.org/themes",
         "slug": "astra"
-      },
-      "options": {
-        "activate": true
-      }
-    },
-    {
-      "step": "installPlugin",
-      "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "elementor"
       },
       "options": {
         "activate": true
@@ -48,18 +46,20 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "wordpress.org/plugins",
-        "slug": "wordpress-seo"
+        "slug": "elementor"
       },
       "options": {
         "activate": true
       }
     },
     {
-      "step": "setSiteOptions",
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wordpress-seo"
+      },
       "options": {
-        "blogname": "طمّني – Tamenny",
-        "blogdescription": "صحتك في كل خطوة",
-        "permalink_structure": "/%postname%/"
+        "activate": true
       }
     },
     {
@@ -156,7 +156,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/tamenny_setup/setup_site.php';"
+      "code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user(1); require '/wordpress/wp-content/tamenny_setup/setup_site.php';"
     }
   ]
 }

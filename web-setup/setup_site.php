@@ -15,6 +15,10 @@ require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/taxonomy.php';
 
+// Act as admin user #1 during setup so Elementor/WPForms/Yoast capability checks pass
+// (while blueprint "login": false keeps the live visitor view logged-out with no admin bar)
+wp_set_current_user( 1 );
+
 // 0. Ensure core site options
 update_option( 'blogname', 'طمّني – Tamenny' );
 update_option( 'blogdescription', 'صحتك في كل خطوة' );
