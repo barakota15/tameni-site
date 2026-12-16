@@ -1,0 +1,7 @@
+.DS_Store
+brand_assets/
+assets_processed/
+wp_setup/
+screenshots/
+output/
+build_report.py

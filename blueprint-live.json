@@ -1,0 +1,162 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "login": false,
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "ar"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "astra"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "elementor"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wpforms-lite"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "wordpress-seo"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "طمّني – Tamenny",
+        "blogdescription": "صحتك في كل خطوة",
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/tamenny_assets"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/tamenny_setup"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/mu-plugins"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/logo.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/logo.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/hero_tshirt.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/hero_tshirt.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/mother_child.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/mother_child.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/hand_app.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/hand_app.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/product_infographic.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/product_infographic.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/senior_man.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/senior_man.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/app_screens.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/app_screens.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_assets/outdoor_tshirt.png",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/assets/outdoor_tshirt.png"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/tamenny-styles.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/web-setup/tamenny-styles.php"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/tamenny_setup/setup_site.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/barakota15/tameni-site/main/web-setup/setup_site.php"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/tamenny_setup/setup_site.php';"
+    }
+  ]
+}
